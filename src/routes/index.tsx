@@ -102,7 +102,14 @@ const platforms: { name: string; desc: string; status: string; tone: Tone }[] = 
   { name: "SynoPkgHub", desc: "GitHub-to-Synology package repository, built with CI/CD in mind.", status: "Beta", tone: "info" },
 ];
 
-const repos = [
+const repos: { name: string; desc: string; tags: string[]; href?: string; source?: string }[] = [
+  {
+    name: "deKrypt",
+    desc: "Encrypt and decrypt SOPS and age secrets in your browser. Nothing is sent, nothing is stored.",
+    tags: ["security", "sops", "age"],
+    href: "https://perspikapps.github.io/deKrypt/",
+    source: "https://github.com/perspikapps/deKrypt",
+  },
   { name: "klick-deploy", desc: "One-click deployment CLI for PHP apps.", tags: ["php", "cli"] },
   { name: "laravel-envribbon", desc: "Visible environment ribbon for Laravel apps.", tags: ["laravel", "php"] },
   { name: "php-easy-deployer", desc: "Lightweight zero-downtime PHP deploy scripts.", tags: ["php", "devops"] },
@@ -182,7 +189,7 @@ function OpenSource() {
         <p className="mb-10 max-w-[560px] text-[var(--text-muted)]">
           We publish the internal tools we build to keep our own platforms deploying smoothly.
         </p>
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
           {repos.map((r) => (
             <article
               key={r.name}
@@ -197,6 +204,16 @@ function OpenSource() {
                   <Tag key={t}>{t}</Tag>
                 ))}
               </div>
+              {r.href && (
+                <div className="mt-4 flex gap-5 text-sm font-semibold text-[var(--text-link)]">
+                  <a href={r.href} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                    Open {r.name}
+                  </a>
+                  <a href={r.source} target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:underline">
+                    Source code
+                  </a>
+                </div>
+              )}
             </article>
           ))}
         </div>

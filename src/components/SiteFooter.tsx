@@ -5,9 +5,11 @@ import alaudidaBird from "@/assets/alaudida-bird-mark.png";
 
 const cols = [
   { title: "Platforms", links: ["Taskadabra", "Deskale", "SynoPkgHub"] },
-  { title: "Open Source", links: ["klick-deploy", "laravel-envribbon", "php-easy-deployer"] },
+  { title: "Open Source", links: ["deKrypt", "klick-deploy", "laravel-envribbon", "php-easy-deployer"] },
   { title: "Company", links: ["About", "Contact", "Careers"] },
 ];
+
+const hrefs: Record<string, string> = { deKrypt: "https://perspikapps.github.io/deKrypt/" };
 
 const legalLinks = [
   { to: "/mentions-legales", label: "Mentions légales" },
@@ -69,7 +71,7 @@ export function SiteFooter() {
               <ul className="space-y-2.5">
                 {c.links.map((l) => (
                   <li key={l}>
-                    <a href="#" className="text-sm text-white/85 transition-colors hover:text-white">
+                    <a href={hrefs[l] ?? "#"} className="text-sm text-white/85 transition-colors hover:text-white">
                       {l}
                     </a>
                   </li>
