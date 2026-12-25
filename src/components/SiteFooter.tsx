@@ -9,7 +9,7 @@ const cols = [
   { title: "Company", links: ["About", "Contact", "Careers"] },
 ];
 
-const hrefs: Record<string, string> = { deKrypt: "https://perspikapps.github.io/deKrypt/" };
+const hrefs: Record<string, string> = { deKrypt: "https://perspikapps.github.io/dekrypt/" };
 
 const legalLinks = [
   { to: "/mentions-legales", label: "Mentions légales" },
