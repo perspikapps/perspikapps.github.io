@@ -1,3 +1,8 @@
 node_modules
 dist
 bun.lock
+# Standard ignores
+node_modules/
+dist/
+build/
+.git/
