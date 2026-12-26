@@ -17,7 +17,8 @@ const partials = {
 export default defineConfig({
   appType: "mpa",
   plugins: [tailwindcss(), partials],
-  server: { host: "::", port: 8080 },
+  // Reachable from outside the sandbox, on the port Lovable previews used before TanStack Start
+  server: { host: true, port: 8080 },
   build: {
     rollupOptions: {
       input: [
