@@ -65,7 +65,7 @@ export function SiteFooter() {
           </div>
           {cols.map((c) => (
             <div key={c.title}>
-              <h5 className="mb-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-white/50">
+              <h5 className="mb-3.5 text-sm font-semibold uppercase tracking-wide text-white/50">
                 {c.title}
               </h5>
               <ul className="space-y-2.5">

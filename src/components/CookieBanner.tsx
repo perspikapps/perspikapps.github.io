@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CONSENT_STORAGE_KEY, loadAnalytics, unloadAnalytics } from "@/lib/analytics";
+import { Button } from "@/components/ui/button";
 
 export function CookieBanner() {
   const [visible, setVisible] = useState(false);
@@ -60,20 +61,12 @@ export function CookieBanner() {
           .
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => decide("accepted")}
-            className="rounded-md bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--text-on-brand)] transition-colors hover:bg-[var(--brand-primary-hover)]"
-          >
+          <Button type="button" size="sm" onClick={() => decide("accepted")}>
             Tout accepter
-          </button>
-          <button
-            type="button"
-            onClick={() => decide("refused")}
-            className="rounded-md border border-[var(--border-subtle)] bg-background px-4 py-2 text-sm font-semibold text-[var(--text-body)] transition-colors hover:bg-[var(--surface-muted,theme(colors.slate.100))]"
-          >
+          </Button>
+          <Button type="button" size="sm" variant="secondary" onClick={() => decide("refused")}>
             Refuser
-          </button>
+          </Button>
         </div>
       </div>
     </div>
