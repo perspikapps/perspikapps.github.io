@@ -1,0 +1,18 @@
+{
+    "image": "mcr.microsoft.com/devcontainers/base:noble",
+    "name": "perspikapps-site",
+    "features": {
+        "ghcr.io/devcontainers-extra/features/bun:1": {},
+        "ghcr.io/tomgrv/devcontainer-features/githooks:11": {},
+        "ghcr.io/tomgrv/devcontainer-features/gitutils:11": {},
+        "ghcr.io/tomgrv/devcontainer-features/gitversion:11": {}
+    },
+    "forwardPorts": [
+        8080
+    ],
+    "postStartCommand": {
+        "gpg": "if [ -z \"$CODESPACES\" ]; then git config --global gpg.program gpg2 || true; fi",
+        "npm": "bun install --frozen-lockfile",
+        "safe": "git config --global --add safe.directory \"${containerWorkspaceFolder:-.}\""
+    }
+}
