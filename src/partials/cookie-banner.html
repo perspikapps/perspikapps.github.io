@@ -1,0 +1,29 @@
+<div
+  x-data="cookieBanner"
+  x-show="visible"
+  x-cloak
+  role="dialog"
+  aria-live="polite"
+  aria-label="Consentement aux cookies"
+  class="fixed inset-x-3 bottom-3 z-50 md:inset-x-auto md:right-6 md:bottom-6 md:max-w-md"
+>
+  <div class="rounded-lg border border-[var(--border-subtle)] bg-card p-5 shadow-lg">
+    <h2 class="text-sm font-semibold text-[var(--text-heading)]">Cookies</h2>
+    <p class="mt-2 text-sm text-[var(--text-body)]">
+      Nous utilisons des cookies strictement nécessaires au fonctionnement du site, ainsi qu'un
+      service de mesure d'audience <strong>Google Analytics</strong> pour comprendre l'usage anonyme
+      du site. Ce dernier n'est activé qu'avec votre accord.
+      <a href="/politique-cookies/" class="underline hover:text-[var(--brand-primary)]"
+        >En savoir plus</a
+      >.
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      <button type="button" class="btn btn-primary btn-sm" @click="decide('accepted')">
+        Tout accepter
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm" @click="decide('refused')">
+        Refuser
+      </button>
+    </div>
+  </div>
+</div>

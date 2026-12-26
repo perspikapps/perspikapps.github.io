@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- include head.html -->
+    <title>Politique cookies — Perspikapps</title>
+    <meta
+      name="description"
+      content="Comment perspikapps.fr utilise les cookies et Google Analytics, et comment gérer votre consentement."
+    />
+    <meta property="og:title" content="Politique cookies — Perspikapps" />
+    <meta property="og:description" content="Gestion des cookies sur perspikapps.fr." />
+    <meta property="og:url" content="https://perspikapps.fr/politique-cookies" />
+    <link rel="canonical" href="https://perspikapps.fr/politique-cookies" />
+  </head>
+  <body>
+    <div class="min-h-screen bg-background">
+      <!-- include header.html -->
+      <main class="mx-auto max-w-3xl px-6 py-16 md:px-12 md:py-24">
+        <h1 class="mb-8 text-2xl font-bold text-[var(--text-heading)] md:text-3xl">
+          Politique cookies
+        </h1>
+        <div class="legal">
+          <p>Dernière mise à jour : 27 juillet 2026.</p>
+          <p>
+            Un cookie est un petit fichier déposé sur votre terminal lors de la consultation d'un
+            site. La présente politique explique quels cookies sont utilisés sur
+            <strong>perspikapps.fr</strong> et comment vous pouvez les gérer.
+          </p>
+          <h2>Cookies utilisés</h2>
+          <h3>Cookies strictement nécessaires</h3>
+          <p>
+            Ces cookies sont indispensables au fonctionnement du site (mémorisation de vos
+            préférences de consentement, sécurité). Conformément à l'article 82 de la loi
+            Informatique et Libertés, ils ne nécessitent pas votre accord préalable.
+          </p>
+          <h3>Cookies de mesure d'audience — Google Analytics</h3>
+          <p>
+            Nous utilisons <strong>Google Analytics 4</strong>, fourni par Google Ireland Limited,
+            pour mesurer l'audience du site et comprendre comment il est utilisé. Cet outil dépose
+            les cookies suivants uniquement <strong>après votre consentement</strong> :
+          </p>
+          <ul class="list-disc space-y-1 pl-6">
+            <li>
+              <code>_ga</code>, <code>_ga_*</code> — identifient un visiteur de manière anonyme.
+              Durée de conservation : jusqu'à 13 mois.
+            </li>
+          </ul>
+          <p>
+            L'adresse IP est anonymisée avant tout traitement. Les données collectées peuvent être
+            transférées vers des serveurs situés hors de l'Union européenne, dans le cadre des
+            clauses contractuelles types de la Commission européenne et des mesures supplémentaires
+            mises en place par Google.
+          </p>
+          <p>
+            En savoir plus :
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer"
+              >Politique de confidentialité de Google</a
+            >.
+          </p>
+          <h2>Gérer votre consentement</h2>
+          <p>
+            Vous pouvez à tout moment retirer votre consentement ou modifier vos choix en cliquant
+            ci-dessous. La bannière de consentement s'affichera à nouveau lors de votre prochaine
+            visite.
+          </p>
+          <p>
+            <button
+              type="button"
+              x-data
+              @click="$store.consent.reset()"
+              class="rounded-md bg-[var(--brand-primary)] px-4 py-2 text-sm font-semibold text-[var(--text-on-brand)] no-underline transition-colors hover:bg-[var(--brand-primary-hover)]"
+            >
+              Modifier mes préférences cookies
+            </button>
+          </p>
+          <h2>Configurer votre navigateur</h2>
+          <p>
+            Vous pouvez également paramétrer votre navigateur pour bloquer ou supprimer les cookies
+            : chaque navigateur propose des instructions spécifiques dans son menu d'aide.
+          </p>
+        </div>
+      </main>
+      <!-- include footer.html -->
+    </div>
+    <!-- include cookie-banner.html -->
+  </body>
+</html>
