@@ -1,10 +1,8 @@
-@import "tailwindcss" source(none);
-@source "../src";
-@import "tw-animate-css";
+@import "tailwindcss";
 
 @font-face {
-  font-family: 'Octarine';
-  src: url('/fonts/Octarine-Bold.ttf') format('truetype');
+  font-family: "Octarine";
+  src: url("/fonts/Octarine-Bold.ttf") format("truetype");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -19,9 +17,9 @@
  */
 
 @theme inline {
-  --font-display: 'Octarine', 'Manrope', sans-serif;
-  --font-sans: 'Manrope', -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'SFMono-Regular', ui-monospace, 'Menlo', 'Consolas', monospace;
+  --font-display: "Octarine", "Manrope", sans-serif;
+  --font-sans: "Manrope", -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, "Menlo", "Consolas", monospace;
 
   --color-navy-100: var(--navy-100);
   --color-navy-200: var(--navy-200);
@@ -144,8 +142,8 @@
   --blue-900: #12293e;
 
   /* Neutral grays */
-  --gray-0:   #ffffff;
-  --gray-50:  #f8f9fa;
+  --gray-0: #ffffff;
+  --gray-50: #f8f9fa;
   --gray-100: #f2f2f2;
   --gray-200: #d9d9d9;
   --gray-300: #c2c2c2;
@@ -161,39 +159,39 @@
   --success-100: #e4f5ec;
   --warning-500: #c98a1f;
   --warning-100: #faf0dd;
-  --danger-500:  #c9432f;
-  --danger-100:  #fbe7e3;
-  --info-500:    var(--blue-500);
-  --info-100:    var(--blue-100);
+  --danger-500: #c9432f;
+  --danger-100: #fbe7e3;
+  --info-500: var(--blue-500);
+  --info-100: var(--blue-100);
 
   /* Surfaces */
-  --surface-page:      var(--gray-50);
-  --surface-card:      var(--gray-0);
-  --surface-sunken:    var(--gray-100);
-  --surface-inverse:   var(--navy-800);
-  --surface-overlay:   rgba(14, 32, 51, 0.55);
+  --surface-page: var(--gray-50);
+  --surface-card: var(--gray-0);
+  --surface-sunken: var(--gray-100);
+  --surface-inverse: var(--navy-800);
+  --surface-overlay: rgba(14, 32, 51, 0.55);
 
   /* Text */
-  --text-heading:   var(--navy-800);
-  --text-body:      var(--gray-700);
-  --text-muted:     var(--gray-500);
-  --text-on-brand:  var(--gray-0);
-  --text-link:      var(--blue-600);
+  --text-heading: var(--navy-800);
+  --text-body: var(--gray-700);
+  --text-muted: var(--gray-500);
+  --text-on-brand: var(--gray-0);
+  --text-link: var(--blue-600);
   --text-link-hover: var(--navy-600);
 
   /* Brand */
-  --brand-primary:        var(--navy-600);
-  --brand-primary-hover:  var(--navy-700);
+  --brand-primary: var(--navy-600);
+  --brand-primary-hover: var(--navy-700);
   --brand-primary-active: var(--navy-800);
-  --brand-secondary:        var(--blue-500);
-  --brand-secondary-hover:  var(--blue-600);
+  --brand-secondary: var(--blue-500);
+  --brand-secondary-hover: var(--blue-600);
   --brand-secondary-active: var(--blue-700);
 
   /* Borders */
-  --border-subtle:  var(--gray-200);
+  --border-subtle: var(--gray-200);
   --border-default: var(--gray-300);
-  --border-strong:  var(--gray-500);
-  --border-focus:   var(--blue-500);
+  --border-strong: var(--gray-500);
+  --border-focus: var(--blue-500);
 
   /* Spacing: 4px base. Tailwind's numeric utilities cover the same values (p-6 = --space-5) */
   --space-1: 4px;
@@ -224,9 +222,13 @@
 }
 
 @layer base {
-  * { border-color: var(--color-border); }
+  * {
+    border-color: var(--color-border);
+  }
 
-  html { font-family: var(--font-sans); }
+  html {
+    font-family: var(--font-sans);
+  }
 
   body {
     background-color: var(--color-background);
@@ -235,8 +237,77 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4 { font-family: var(--font-display); color: var(--text-heading); letter-spacing: -0.02em; }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    color: var(--text-heading);
+    letter-spacing: -0.02em;
+  }
 }
 
-@keyframes blink-cursor { 0%, 45% { opacity: 1; } 50%, 100% { opacity: 0; } }
-.blink-cursor { animation: blink-cursor 1s step-end infinite; }
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent px-5 py-2.5 text-base font-semibold transition focus-visible:shadow-focus-ring focus-visible:outline-none active:scale-[0.98];
+  }
+  .btn-sm {
+    @apply gap-1.5 px-3.5 py-1.5 text-sm;
+  }
+  .btn-lg {
+    @apply gap-2.5 px-[26px] py-[13px] text-md;
+  }
+  .btn-primary {
+    @apply bg-primary text-primary-foreground hover:bg-[var(--brand-primary-hover)] active:bg-[var(--brand-primary-active)];
+  }
+  .btn-secondary {
+    @apply border-[var(--border-default)] bg-card text-primary hover:bg-muted;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-[3px] text-xs leading-[1.6] font-semibold;
+  }
+  .badge-info {
+    @apply bg-info-100 text-blue-600;
+  }
+  .badge-success {
+    @apply bg-success-100 text-success-500;
+  }
+
+  .tag {
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-[var(--border-subtle)] bg-muted px-2.5 py-1 text-sm font-medium text-foreground;
+  }
+
+  .card {
+    @apply rounded-lg border bg-card text-card-foreground shadow-xs;
+  }
+  .card-interactive {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .input {
+    @apply flex w-full rounded-sm border border-input bg-card px-3 py-2.5 text-base transition placeholder:text-muted-foreground focus-visible:border-[var(--border-focus)] focus-visible:shadow-focus-ring focus-visible:outline-none;
+  }
+
+  .legal {
+    @apply space-y-6 text-sm md:text-base [&_a]:text-[var(--text-link)] [&_a]:underline [&_h2]:mt-10 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:text-[var(--text-heading)] [&_h3]:mt-6 [&_h3]:text-md [&_h3]:font-bold [&_h3]:text-[var(--text-heading)];
+  }
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+@keyframes blink-cursor {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+.blink-cursor {
+  animation: blink-cursor 1s step-end infinite;
+}
